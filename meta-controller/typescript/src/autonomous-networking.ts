@@ -70,10 +70,8 @@ export class AutonomousNetworking extends EventEmitter {
       this.recoveryAttempts = 0;
     });
 
-    // Report status to telemetry
-    setInterval(() => {
-      this.reportStatus();
-    }, 30000); // Every 30 seconds
+    // Historical background telemetry timer is disabled.
+
   }
 
   /**
@@ -161,15 +159,7 @@ export class AutonomousNetworking extends EventEmitter {
    * Start autonomous networking
    */
   async start(): Promise<void> {
-    if (this.isRunning) {
-      console.warn('AutonomousNetworking is already running');
-      return;
-    }
-
-    console.log('Starting Autonomous Networking Watchdog...');
-    await this.resilienceMesh.start();
-    this.isRunning = true;
-    this.emit('started');
+    throw new Error('Historical autonomous networking is disabled in Vault v2.');
   }
 
   /**

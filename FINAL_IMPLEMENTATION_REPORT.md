@@ -1,3 +1,5 @@
+> **Historical prototype (v1):** This document is retained for research context. Its installation steps, performance and integration claims are not verified for the supported v2 runtime. Follow the current [README](README.md) instead.
+
 # Nexus-Gates Engineering System - Final Implementation Report
 
 ## ✅ COMPLETE IMPLEMENTATION

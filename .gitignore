@@ -59,3 +59,6 @@ Cargo.lock
 *.temp
 *.bak
 
+
+# Local packages and demo output
+*.tgz
