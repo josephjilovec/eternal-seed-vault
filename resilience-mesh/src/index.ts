@@ -126,25 +126,7 @@ export class ResilienceMesh extends EventEmitter {
    * Start the Resilience-Mesh system
    */
   async start(): Promise<void> {
-    if (this.isRunning) {
-      console.warn('ResilienceMesh is already running');
-      return;
-    }
-
-    console.log('Starting Resilience-Mesh Self-Healing Network Module...');
-
-    // Connect MessageBus
-    const connected = await this.messageBus.connect();
-    if (!connected) {
-      console.warn('Initial MessageBus connection failed, will retry via watchdog');
-    }
-
-    // Start watchdog (this will begin sending heartbeats)
-    this.watchdog.start();
-
-    this.isRunning = true;
-    this.emit('started');
-    console.log('Resilience-Mesh started successfully');
+    throw new Error('Historical network bypass prototype is disabled in Vault v2.');
   }
 
   /**
@@ -197,15 +179,14 @@ export class ResilienceMesh extends EventEmitter {
    * Manually trigger protocol rotation (for testing/debugging)
    */
   async rotateProtocol(): Promise<boolean> {
-    return await this.messageBus.rotateProtocol();
+    return false;
   }
 
   /**
    * Manually trigger port hop (for testing/debugging)
    */
   async hopPort(): Promise<boolean> {
-    const currentProtocol = this.messageBus.getCurrentProtocol();
-    return await this.portHopper.hopPort(currentProtocol);
+    return false;
   }
 }
 

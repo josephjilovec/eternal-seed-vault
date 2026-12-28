@@ -200,40 +200,8 @@ export class CompilerManager {
    * @returns True if installation successful
    */
   async installCompiler(type: CompilerType): Promise<boolean> {
-    const info = this.compilerInfo.get(type);
-    if (!info) {
-      console.error(`Unknown compiler type: ${type}`);
-      return false;
-    }
-
-    console.log(`Installing ${type} compiler...`);
-
-    try {
-      // Execute install command
-      // Note: In production, this would handle different platforms (Windows, Linux, macOS)
-      const { stdout, stderr } = await execAsync(info.installCommand, {
-        timeout: 300000, // 5 minutes
-        maxBuffer: 10 * 1024 * 1024 // 10MB
-      });
-
-      console.log(`Installation output: ${stdout}`);
-      if (stderr) {
-        console.warn(`Installation warnings: ${stderr}`);
-      }
-
-      // Verify installation
-      const status = await this.checkCompiler(type);
-      if (status.installed) {
-        console.log(`✓ ${type} compiler installed successfully (version: ${status.version})`);
-        return true;
-      } else {
-        console.error(`✗ ${type} compiler installation failed verification`);
-        return false;
-      }
-    } catch (error) {
-      console.error(`Failed to install ${type} compiler: ${error}`);
-      return false;
-    }
+    console.error(`Automatic installation of ${type} is disabled. Install optional toolchains manually.`);
+    return false;
   }
 
   /**

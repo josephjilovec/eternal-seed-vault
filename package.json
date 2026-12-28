@@ -1,34 +1,43 @@
 {
-  "name": "nexus-gates-engineering-system",
-  "version": "1.0.0",
-  "description": "Multi-Agent Software Engineering System - Cross-architecture synchronization from 1960s mainframes to quantum computing",
-  "main": "index.js",
-  "scripts": {
-    "install:all": "npm run install:resilience-mesh && npm run install:global-bridge && npm run install:meta-controller && npm run install:installer-agent",
-    "install:resilience-mesh": "cd resilience-mesh && npm install",
-    "install:global-bridge": "cd global-bridge/typescript && npm install",
-    "install:meta-controller": "cd meta-controller/typescript && npm install",
-    "install:installer-agent": "cd installer-agent/typescript && npm install",
-    "build:all": "npm run build:resilience-mesh && npm run build:global-bridge && npm run build:meta-controller && npm run build:installer-agent",
-    "build:resilience-mesh": "cd resilience-mesh && npm run build",
-    "build:global-bridge": "cd global-bridge/typescript && npm run build",
-    "build:meta-controller": "cd meta-controller/typescript && npm run build",
-    "build:installer-agent": "cd installer-agent/typescript && npm run build"
+  "name": "eternal-seed-vault",
+  "version": "2.0.0",
+  "description": "Portable integrity-checked archives and fixed-record/WebAssembly interoperability",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "eternal-seed-vault": "dist/cli.js"
   },
-  "keywords": [
-    "polyglot",
-    "quantum-computing",
-    "mainframe",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs/format.md",
+    "src",
     "wasm",
-    "grpc",
-    "self-healing",
-    "multi-architecture"
+    "scripts",
+    "tsconfig.json",
+    "tests"
   ],
-  "author": "Nexus-Gates Engineering",
-  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build-wasm.mjs",
+    "test": "npm run build && node --test tests/vault.test.mjs",
+    "start": "node dist/cli.js",
+    "demo": "node dist/cli.js demo",
+    "prepack": "npm run build",
+    "test:package": "node scripts/verify-package.mjs"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/nexus-gates.git"
+    "url": "https://github.com/josephjilovec/eternal-seed-vault.git"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "wabt": "1.0.39"
   }
 }
-
